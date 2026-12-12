@@ -4,13 +4,13 @@ import SkylineDivider from '../components/SkylineDivider.astro';
 import ClimbMap from '../components/ClimbMap.astro';
 import { getCollection } from 'astro:content';
 
-const climbs = await getCollection('climbs', ({ data }) => !data.draft && Boolean(data.coordinates));
+const climbs = await getCollection('climbs', ({ data }) => !data.draft && !data.tentative && Boolean(data.coordinates));
 
 const points = climbs.map((c) => ({
   lat: c.data.coordinates![0],
   lng: c.data.coordinates![1],
   title: c.data.mountain,
-  href: c.data.status === 'completed' ? `/summits/${c.id}` : `/planned/${c.id}`,
+  href: c.data.status === 'completed' ? `/summits/${c.id}` : undefined,
   status: c.data.status === 'completed' && c.data.outcome === 'turned-back' ? 'turned-back' : c.data.status,
 }));
 

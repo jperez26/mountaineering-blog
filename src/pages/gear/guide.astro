@@ -5,46 +5,67 @@ import SkylineDivider from '../../components/SkylineDivider.astro';
 import { gearByElevation } from '../../data/gearByElevation';
 ---
 
-<BaseLayout title="Gear Lists" description="The actual packing lists from my trips.">
+<BaseLayout writeup title="Gear Lists" description="The actual packing lists from my trips.">
   <Hero image="/images/climbs/orizaba.jpg" title="Gear Lists" size="md" />
   <SkylineDivider />
 
   <section class="mx-auto max-w-4xl px-4 sm:px-6 py-20 space-y-8">
     <div class="no-print flex justify-end">
-      <button id="print-guide" type="button" class="flex items-center gap-2 rounded-full border border-summit-fern/30 dark:border-white/20 px-5 py-2.5 text-sm font-semibold text-summit-forest dark:text-summit-mist hover:bg-summit-fern/5 dark:hover:bg-white/5 transition-colors">
+      <button id="print-guide" type="button" class="flex items-center gap-2 rounded-full border border-neutral-600 px-5 py-2.5 text-sm font-semibold text-neutral-200 hover:bg-white/5 transition-colors">
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18h12v3H6zM4 9h16v7H4z" /></svg>
         Print Checklist
       </button>
     </div>
     {gearByElevation.map((tier) => (
-      <div id={tier.id} class="print-tier rounded-2xl border border-summit-fern/10 dark:border-white/15 bg-white dark:bg-summit-fern shadow-md overflow-hidden reveal">
-        <div class="drift-gradient text-summit-snow px-6 py-5">
-          <p class="text-sm font-semibold uppercase tracking-wide text-summit-moss">{tier.range}</p>
+      <div id={tier.id} class="print-tier rounded-2xl border border-neutral-700/70 bg-neutral-900/85 shadow-lg overflow-hidden reveal">
+        <div class="bg-neutral-950/90 text-white px-6 sm:px-8 py-6 border-b border-neutral-700/70">
+          <p class="text-sm font-semibold uppercase tracking-wide text-neutral-400">{tier.range}</p>
           <h2 class="font-display text-2xl font-bold">{tier.title}</h2>
-          <p class="mt-1 text-summit-mist/80 text-sm">{tier.description}</p>
+          <p class="mt-1 text-neutral-300 text-sm">{tier.description}</p>
         </div>
-        {tier.notesOnly ? (
-          <p class="p-6 text-sm italic text-summit-fern/80 dark:text-summit-mist/70">{tier.notesOnly}</p>
-        ) : (
-          <div class="p-6 grid gap-6 sm:grid-cols-2">
+        <div class="overflow-x-auto">
+          <table class="gear-table w-full text-sm">
+            <thead>
+              <tr>
+                <th class="w-10"><span class="sr-only">Packed</span></th>
+                <th class="w-20">Qty</th>
+                <th>Item</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
             {tier.categories.map((cat) => (
-              <div>
-                <p class="font-semibold text-summit-forest dark:text-summit-mist">{cat.category}</p>
-                <ul class="mt-2 space-y-1.5 text-sm text-summit-fern/90 dark:text-summit-mist/80">
-                  {cat.items.map((item) => (
-                    <li class="flex items-start gap-2">
-                      <span class="checklist-box mt-0.5 h-3.5 w-3.5 shrink-0 rounded-sm border border-current"></span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <tbody>
+                <tr class="cat-row">
+                  <th colspan="4" scope="colgroup">{cat.category}</th>
+                </tr>
+                {cat.items.map((item) => (
+                  <tr>
+                    <td><span class="checklist-box block h-3.5 w-3.5 rounded-sm border border-neutral-500"></span></td>
+                    <td class="qty">{item.qty}</td>
+                    <td class="item">{item.name}</td>
+                    <td class="note">{item.note}</td>
+                  </tr>
+                ))}
+              </tbody>
             ))}
-          </div>
-        )}
+          </table>
+        </div>
       </div>
     ))}
   </section>
+
+  <style>
+    .gear-table th, .gear-table td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: middle; }
+    .gear-table td:first-child, .gear-table th:first-child { padding-left: 1.5rem; padding-right: 0; }
+    .gear-table thead th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgb(255 255 255 / 0.55); border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+    .gear-table .cat-row th { padding-top: 1.25rem; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #fff; border-bottom: 1px solid rgb(255 255 255 / 0.15); padding-left: 1.5rem; }
+    .gear-table tbody tr:not(.cat-row) td { border-bottom: 1px solid rgb(255 255 255 / 0.06); }
+    .gear-table tbody tr:not(.cat-row):hover td { background: rgb(255 255 255 / 0.04); }
+    .gear-table .qty { font-weight: 600; white-space: nowrap; color: var(--color-summit-ember); font-variant-numeric: tabular-nums; }
+    .gear-table .item { color: #f5f5f5; white-space: nowrap; }
+    .gear-table .note { color: rgb(255 255 255 / 0.55); font-size: 0.8rem; }
+    .gear-table tbody:last-child tr:last-child td { border-bottom: 0; padding-bottom: 1.25rem; }
+  </style>
 
   <script>
     document.getElementById('print-guide')?.addEventListener('click', () => window.print());

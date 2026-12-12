@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import SkylineDivider from '../components/SkylineDivider.astro';
 import { getCollection } from 'astro:content';
 
-const climbs = await getCollection('climbs', ({ data }) => !data.draft);
+const climbs = await getCollection('climbs', ({ data }) => !data.draft && !data.tentative);
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 
 const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
@@ -17,7 +17,7 @@ const dated = [
       kind: c.data.status === 'planned' ? 'planned' : c.data.outcome === 'turned-back' ? 'attempt' : 'summit',
       title: c.data.mountain,
       detail: c.data.summary,
-      href: c.data.status === 'completed' ? `/summits/${c.id}` : `/planned/${c.id}`,
+      href: c.data.status === 'completed' ? `/summits/${c.id}` : undefined,
     })),
   ...posts.map((p) => ({
     date: p.data.date,
@@ -32,7 +32,7 @@ const dated = [
 // section at the end instead of being forced into the chronological line.
 const someday = climbs
   .filter((c) => !c.data.date)
-  .map((c) => ({ title: c.data.mountain, detail: c.data.summary, href: `/planned/${c.id}` }));
+  .map((c) => ({ title: c.data.mountain, detail: c.data.summary }));
 
 const events = dated;
 
@@ -58,11 +58,12 @@ const kindStyles = {
             <p class="text-xs font-semibold uppercase tracking-wide text-summit-fern/60 dark:text-summit-mist/80">
               {event.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' })}
             </p>
-            <a href={withBase(event.href)} class="group block mt-1">
+            <Fragment>{(() => { const Tag = event.href ? 'a' : 'div'; return (
+            <Tag href={event.href ? withBase(event.href) : undefined} class="group block mt-1">
               <span class={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold mb-1 ${style.badge}`}>{style.label}</span>
-              <h3 class="font-display text-xl font-bold text-summit-forest dark:text-summit-mist group-hover:text-summit-ember-dark dark:group-hover:text-summit-ember transition-colors">{event.title}</h3>
+              <h3 class:list={["font-display text-xl font-bold text-summit-forest dark:text-summit-mist transition-colors", event.href && "group-hover:text-summit-ember-dark dark:group-hover:text-summit-ember"]}>{event.title}</h3>
               <p class="text-summit-fern/80 dark:text-summit-mist/80 mt-1 line-clamp-2">{event.detail}</p>
-            </a>
+            </Tag>); })()}</Fragment>
           </div>
         );
       })}
@@ -75,10 +76,10 @@ const kindStyles = {
         <h2 class="font-display text-2xl font-bold text-summit-forest dark:text-summit-mist mt-1">Long-Term Goals</h2>
         <div class="mt-4 space-y-4">
           {someday.map((goal) => (
-            <a href={withBase(goal.href)} class="group block rounded-xl bg-white dark:bg-summit-fern shadow-sm ring-1 ring-summit-fern/10 dark:ring-white/10 p-5 card-hover">
-              <h3 class="font-display text-lg font-bold text-summit-forest dark:text-summit-mist group-hover:text-summit-ember-dark dark:group-hover:text-summit-ember transition-colors">{goal.title}</h3>
+            <div class="block rounded-xl bg-white dark:bg-summit-fern shadow-sm ring-1 ring-summit-fern/10 dark:ring-white/10 p-5">
+              <h3 class="font-display text-lg font-bold text-summit-forest dark:text-summit-mist">{goal.title}</h3>
               <p class="text-summit-fern/80 dark:text-summit-mist/80 mt-1">{goal.detail}</p>
-            </a>
+            </div>
           ))}
         </div>
       </div>

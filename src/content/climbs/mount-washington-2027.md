@@ -1,5 +1,5 @@
 ---
-title: "Mount Washington — Lion Head Route (Winter)"
+title: "Mount Washington: Lion Head + Tuckerman Ravine"
 mountain: "Mount Washington"
 elevationFt: 6288
 elevationM: 1916
@@ -8,7 +8,7 @@ region: "Presidential Range, New Hampshire, USA"
 status: "planned"
 date: 2027-01-15 # TODO: confirm — January 2027
 difficulty: "Difficult (winter conditions)"
-route: "Lion Head Route"
+route: "Lion Head + Tuckerman Ravine"
 coordinates: [44.2706, -71.30325]
 heroImage: "/images/climbs/washington.jpg"
 profile:
@@ -20,14 +20,7 @@ profile:
     elevationFt: 4900
   - label: "Summit"
     elevationFt: 6288
-summary: "Back to the Presidentials for a second winter round — same Lion Head route, this time going in with a season of glacier experience behind me."
+summary: "Lion Head for the second time, then Tuckerman Ravine. Bringing some friends along."
 ---
 
-## The plan
-
-Return trip to Mount Washington in January 2027 via the Lion Head winter route. Placeholder — add your target window, partners, and what you're doing differently from the 2026 climb.
-
-## Goals for the return
-
-- What you want to do better than last time (pace, layering, conditions)
-- Gear changes since the 2026 climb
+<!-- Planned trips only show the card and its summary line right now, so nothing here is displayed. -->

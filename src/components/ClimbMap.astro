@@ -3,7 +3,7 @@ export interface MapPoint {
   lat: number;
   lng: number;
   title: string;
-  href: string;
+  href?: string;
   status: 'completed' | 'planned' | 'turned-back';
 }
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 }
 const { points, height = '500px' } = Astro.props;
 const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
-const resolvedPoints = points.map((p) => ({ ...p, href: withBase(p.href) }));
+const resolvedPoints = points.map((p) => ({ ...p, href: p.href ? withBase(p.href) : undefined }));
 const mapId = `map-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
@@ -43,7 +43,7 @@ const mapId = `map-${Math.random().toString(36).slice(2, 9)}`;
           iconSize: [14, 14],
         });
         const marker = L.marker([p.lat, p.lng], { icon }).addTo(map);
-        marker.bindPopup(`<a href="${p.href}" style="font-weight:600;color:#182e21">${p.title}</a>`);
+        marker.bindPopup(p.href ? `<a href="${p.href}" style="font-weight:600;color:#182e21">${p.title}</a>` : `<span style="font-weight:600;color:#182e21">${p.title}</span>`);
         return marker;
       });
 
