@@ -24,22 +24,23 @@ const facts = [
   { label: 'Elevation', value: `${data.elevationFt.toLocaleString()} ft${data.elevationM ? ` (${data.elevationM.toLocaleString()} m)` : ''}` },
   ...(data.elevationGainFt ? [{ label: 'Elevation Gain', value: `${data.elevationGainFt.toLocaleString()} ft` }] : []),
   { label: 'Region', value: data.region },
-  { label: 'Date', value: data.date ? data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : 'Unknown' },
+  { label: 'Date', value: data.date ? data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }) : 'Unknown' },
+  ...(data.outcome === 'turned-back' ? [{ label: 'Outcome', value: data.highPointFt ? `Bailed at ${data.highPointFt.toLocaleString()} ft` : 'Bailed' }] : []),
   ...(data.difficulty ? [{ label: 'Difficulty', value: data.difficulty }] : []),
   ...(data.route ? [{ label: 'Route', value: data.route }] : []),
 ];
 ---
 
-<BaseLayout title={data.title} description={data.summary}>
-  <Hero image={data.heroImage || '/images/placeholders/snow.svg'} eyebrow="Summited" title={data.mountain} subtitle={data.title} />
+<BaseLayout writeup title={data.title} description={data.summary}>
+  <Hero image={data.heroImage || '/images/placeholders/snow.svg'} eyebrow={data.outcome === 'turned-back' ? 'Bailed' : 'Summited'} title={data.mountain} subtitle={data.route} />
   <SkylineDivider />
 
   <section class="mx-auto max-w-4xl px-4 sm:px-6 py-20 reveal">
     <div class="grid gap-4 sm:grid-cols-3 mb-10">
       {facts.map((f) => (
-        <div class="rounded-xl bg-white dark:bg-summit-fern shadow-sm ring-1 ring-summit-fern/10 dark:ring-white/10 px-4 py-3">
-          <p class="text-xs uppercase tracking-wide text-summit-fern/60 dark:text-summit-mist/80">{f.label}</p>
-          <p class="font-semibold text-summit-forest dark:text-summit-mist">{f.value}</p>
+        <div class="rounded-xl bg-neutral-900/80 shadow-sm ring-1 ring-neutral-600/60 px-4 py-3">
+          <p class="text-xs uppercase tracking-wide text-neutral-400">{f.label}</p>
+          <p class="font-semibold text-white">{f.value}</p>
         </div>
       ))}
     </div>
@@ -50,9 +51,9 @@ const facts = [
       </div>
     )}
 
-    <p class="text-lg text-summit-fern/90 dark:text-summit-mist/80 italic border-l-4 border-summit-ember pl-4">{data.summary}</p>
+    <p class="text-lg text-neutral-200 italic border-l-4 border-neutral-500 pl-4">{data.summary}</p>
 
-    <div class="prose prose-slate dark:prose-invert mt-8 max-w-none prose-headings:font-display prose-a:text-summit-ember-dark dark:text-summit-ember">
+    <div class="prose prose-invert mt-8 max-w-none prose-headings:font-display prose-headings:text-white prose-p:text-neutral-100 prose-li:text-neutral-100 prose-strong:text-white prose-em:text-neutral-300 prose-a:text-white prose-a:underline prose-a:decoration-neutral-500 hover:prose-a:decoration-white">
       <Content />
     </div>
 
@@ -64,10 +65,10 @@ const facts = [
 
     {data.gallery && data.gallery.length > 0 && (
       <div class="mt-10">
-        <h2 class="font-display text-2xl font-bold text-summit-forest dark:text-summit-mist mb-4">Photos</h2>
+        <h2 class="font-display text-2xl font-bold text-white mb-4">Photos</h2>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {data.gallery.map((img) => (
-            <button data-lightbox={withBase(img)} data-alt={data.title} class="block overflow-hidden rounded-xl h-32 sm:h-40 w-full ring-1 ring-summit-fern/10 dark:ring-white/10">
+            <button data-lightbox={withBase(img)} data-alt={data.title} class="block overflow-hidden rounded-xl h-32 sm:h-40 w-full ring-1 ring-neutral-600/60">
               <img src={withBase(img)} alt={data.title} class="h-full w-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
             </button>
           ))}
@@ -77,7 +78,7 @@ const facts = [
 
     {data.coordinates && (
       <div class="mt-10">
-        <h2 class="font-display text-2xl font-bold text-summit-forest dark:text-summit-mist mb-4">Location</h2>
+        <h2 class="font-display text-2xl font-bold text-white mb-4">Location</h2>
         <ClimbMap
           height="320px"
           points={[{ lat: data.coordinates[0], lng: data.coordinates[1], title: data.mountain, href: `/summits/${id}`, status: data.status }]}
@@ -85,6 +86,6 @@ const facts = [
       </div>
     )}
 
-    <a href={withBase('/summits')} class="mt-10 inline-block text-sm font-semibold text-summit-ember-dark dark:text-summit-ember hover:underline">← Back to Summits</a>
+    <a href={withBase('/summits')} class="mt-10 inline-block text-sm font-semibold text-neutral-300 hover:underline">← Back to Past Attempts</a>
   </section>
 </BaseLayout>

@@ -19,7 +19,7 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
     <div class="text-sm">
       <p class="font-semibold text-summit-moss">Explore</p>
       <ul class="mt-2 space-y-1 text-summit-mist/80">
-        <li><a href={withBase('/summits')} class="hover:text-summit-moss">Past Summits</a></li>
+        <li><a href={withBase('/summits')} class="hover:text-summit-moss">Past Attempts</a></li>
         <li><a href={withBase('/planned')} class="hover:text-summit-moss">Planned Trips</a></li>
         <li><a href={withBase('/timeline')} class="hover:text-summit-moss">Timeline</a></li>
         <li><a href={withBase('/map')} class="hover:text-summit-moss">Map</a></li>
@@ -30,13 +30,14 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
       <p class="font-semibold text-summit-moss">Gear &amp; Contact</p>
       <ul class="mt-2 space-y-1 text-summit-mist/80">
         <li><a href={withBase('/gear')} class="hover:text-summit-moss">Gear Reviews</a></li>
-        <li><a href={withBase('/gear/guide')} class="hover:text-summit-moss">Buying Guide</a></li>
+        <li><a href={withBase('/gear/guide')} class="hover:text-summit-moss">Gear Lists</a></li>
         <li><a href={withBase('/contact')} class="hover:text-summit-moss">Get in Touch</a></li>
         <li><a href={withBase('/rss.xml')} class="hover:text-summit-moss">RSS Feed</a></li>
       </ul>
     </div>
   </div>
   <div class="border-t border-white/10 py-4 text-center text-xs text-summit-mist/60">
-    © {year} {siteTitle} · <a href={withBase('/privacy')} class="hover:text-summit-moss underline">Privacy Policy</a>
+    <p class="mx-auto max-w-3xl px-4 mb-2">I'm a beginner, not a guide. Nothing here is professional advice. Don't attempt climbs beyond your experience. <a href={withBase('/disclaimer')} class="hover:text-summit-moss underline">Read the full disclaimer</a>.</p>
+    © {year} {siteTitle} · <a href={withBase('/resources')} class="hover:text-summit-moss underline">Resources</a> · <a href={withBase('/causes')} class="hover:text-summit-moss underline">Charitable Causes</a> · <a href={withBase('/disclaimer')} class="hover:text-summit-moss underline">Disclaimer</a> · <a href={withBase('/privacy')} class="hover:text-summit-moss underline">Privacy Policy</a>
   </div>
 </footer>

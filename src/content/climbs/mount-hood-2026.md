@@ -10,10 +10,9 @@ date: 2026-03-01
 difficulty: "Moderate"
 route: "South Side / Hogsback Route"
 coordinates: [45.3736, -121.6960]
-heroImage: "/images/climbs/hood.jpg"
+heroImage: "/images/climbs/hood-summit-plateau.jpg"
 gallery:
-  - "/images/climbs/hood.jpg"
-  - "/images/climbs/hood-trillium-lake.jpg"
+  - "/images/climbs/hood-summit-plateau.jpg"
 profile:
   - label: "Timberline Lodge"
     elevationFt: 5960

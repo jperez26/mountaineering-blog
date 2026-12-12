@@ -10,9 +10,9 @@ date: 2026-01-18 # TODO: confirm exact date
 difficulty: "Difficult (winter conditions)"
 route: "Lion Head Route"
 coordinates: [44.2706, -71.30325]
-heroImage: "/images/climbs/washington.jpg"
+heroImage: "/images/climbs/washington-tuckerman-trailhead.jpg"
 gallery:
-  - "/images/climbs/washington.jpg"
+  - "/images/climbs/washington-tuckerman-trailhead.jpg"
 profile:
   - label: "Pinkham Notch"
     elevationFt: 2032

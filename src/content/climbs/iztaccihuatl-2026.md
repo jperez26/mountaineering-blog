@@ -5,12 +5,16 @@ elevationFt: 17159
 elevationM: 5230
 elevationGainFt: 4159
 region: "State of Mexico / Puebla, Mexico"
-status: "planned"
-date: 2026-11-11 # TODO: confirm target date
+status: "completed"
+outcome: "turned-back"
+date: 2026-11-10 # TODO: confirm actual attempt date (from itinerary)
 difficulty: "Moderate / Difficult"
 route: "La Arista del Sol (Ayoloco Route)"
 coordinates: [19.1799, -98.6420]
-heroImage: "/images/climbs/iztaccihuatl.jpg"
+heroImage: "/images/climbs/izta-dawn-grass.jpg"
+gallery:
+  - "/images/climbs/izta-dawn-grass.jpg"
+  - "/images/climbs/izta-lupine.jpg"
 profile:
   - label: "La Joya TH"
     elevationFt: 13000

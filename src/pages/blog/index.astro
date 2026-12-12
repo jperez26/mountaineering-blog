@@ -12,7 +12,7 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
 ---
 
 <BaseLayout title="Blog" description="Trip reports, training notes, and everything in between.">
-  <Hero image="/images/climbs/washington.jpg" eyebrow="Field Notes" title="Blog" subtitle="Trip reports, training notes, and lessons learned along the way." size="md" />
+  <Hero image="/images/climbs/washington.jpg" title="Blog" subtitle="Writing about mountains or anything else I want." size="md" />
   <SkylineDivider />
 
   <section class="mx-auto max-w-4xl px-4 sm:px-6 py-20 reveal">
@@ -29,7 +29,7 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
           </div>
           <div class="p-5 flex flex-col">
             <p class="text-xs font-semibold uppercase tracking-wide text-summit-ember-dark dark:text-summit-ember">
-              {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
             <h2 class="mt-1 font-display text-2xl font-bold text-summit-forest dark:text-summit-mist">{post.data.title}</h2>
             <p class="mt-2 text-summit-fern/80 dark:text-summit-mist/80">{post.data.excerpt}</p>

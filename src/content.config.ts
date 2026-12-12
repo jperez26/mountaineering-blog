@@ -14,6 +14,11 @@ const climbs = defineCollection({
     elevationGainFt: z.number().optional(),
     region: z.string(),
     status: z.enum(['completed', 'planned']),
+    // For a completed trip: did you top out? 'turned-back' keeps the trip in
+    // the record (/summits, timeline, map) without counting it as a summit.
+    outcome: z.enum(['summit', 'turned-back']).default('summit'),
+    // Optional: highest point reached on a turned-back attempt.
+    highPointFt: z.number().optional(),
     // Omit entirely for a long-term/someday goal with no fixed date yet.
     date: z.coerce.date().optional(),
     difficulty: z.string().optional(),
@@ -36,6 +41,10 @@ const climbs = defineCollection({
       )
       .optional(),
     summary: z.string(),
+    // Planned trip that isn't locked in: the card is greyed out and shows
+    // cardTitle (e.g. a country) with a "?" instead of the mountain.
+    tentative: z.boolean().default(false),
+    cardTitle: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

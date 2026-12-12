@@ -2,15 +2,23 @@
 item: "Sirocco"
 brand: "Petzl"
 category: "Helmet"
-rating: 5
+rating: 3  # TODO: your rating 1–5
 priceRange: "$130 – $150"
-pros:
-  - "Extremely light — you forget you're wearing it"
-  - "Good ventilation on long approaches"
-cons:
-  - "Foam shell is more delicate than hardshell helmets"
+pros: []
+cons: []
 image: "/images/gear/petzl-sirocco.jpg"
-elevationTags: ["all elevations"]
+elevationTags: ["Mt. Baker 2026", "Mexico volcanoes 2026"]
+draft: true  # flip to false when the review is ready to publish
 ---
 
-Placeholder review — note fit with your usual hats/buffs, and how it's held up over time.
+<!-- Pre-generated from the Mexico gear list. Fill in, then set draft: false. -->
+
+## How I used it
+
+Which trips, conditions, and how long you've had it.
+
+## What worked
+
+## What didn't
+
+## Would I buy it again?

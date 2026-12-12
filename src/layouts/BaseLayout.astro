@@ -15,6 +15,8 @@ interface Props {
   // as its own <script type="application/ld+json">, in addition to the
   // site-wide WebSite schema below.
   jsonLd?: Record<string, unknown>;
+  // Black background with silver contour lines, for trip reports and posts.
+  writeup?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   description = 'Summit log, gear notes, and trip plans from the mountains.',
   image = '/images/climbs/kangchenjunga.jpg',
   jsonLd,
+  writeup = false,
 } = Astro.props;
 const siteTitle = 'Avg Joe Mountaineering';
 // Cloudflare Web Analytics — cookieless, no personal data collected. Get
@@ -66,7 +69,7 @@ const imageUrl = new URL(withBase(image), Astro.site);
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token": "${cfAnalyticsToken}"}`}></script>
     )}
   </head>
-  <body class="min-h-screen flex flex-col bg-summit-snow dark:bg-summit-charcoal text-summit-forest dark:text-summit-mist font-body topo-bg transition-colors duration-200">
+  <body class:list={["min-h-screen flex flex-col font-body transition-colors duration-200", writeup ? "writeup-bg" : "bg-summit-snow dark:bg-summit-charcoal text-summit-forest dark:text-summit-mist topo-bg"]}>
     <Nav siteTitle={siteTitle} />
     <main class="flex-1" data-pagefind-body>
       <slot />
@@ -107,7 +110,10 @@ const imageUrl = new URL(withBase(image), Astro.site);
             }
           });
         },
-        { threshold: 0.15 }
+        // threshold 0 + a small bottom margin: fire as soon as the top of the
+        // section scrolls into view. A ratio threshold never fires on sections
+        // taller than ~6 screens (long trip reports).
+        { threshold: 0, rootMargin: '0px 0px -10% 0px' }
       );
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     </script>

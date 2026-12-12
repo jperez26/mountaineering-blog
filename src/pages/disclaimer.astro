@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SkylineDivider from '../components/SkylineDivider.astro';
+
+const lastUpdated = 'December 2026';
+const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
+---
+
+<BaseLayout title="Disclaimer" description="I'm a beginner too. Read this before using anything on this site to plan a climb.">
+  <Hero image="/images/climbs/washington.jpg" title="Disclaimer" size="md" />
+  <SkylineDivider />
+
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 py-20 reveal">
+    <p class="text-sm text-summit-fern/70 dark:text-summit-mist/80 mb-8">Last updated: {lastUpdated}</p>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-a:text-summit-ember-dark dark:prose-a:text-summit-ember">
+      <h2>I'm a beginner too</h2>
+      <p>
+        I'm not a guide, an instructor, or an expert. I'm an average person who got into mountaineering recently and
+        is learning as I go. Everything on this site is my own experience, including the climbs I bailed on. It's here
+        to show what these trips actually involve, not to tell you that you're ready for them.
+      </p>
+
+      <h2>This isn't advice</h2>
+      <p>
+        Nothing here is professional instruction or safety advice. Trip reports, gear lists, gear reviews, routes,
+        costs, and timelines are what worked (or didn't) for me on a specific day in specific conditions. Mountains
+        change constantly. Snow, weather, avalanche danger, and route conditions can be completely different when you
+        go, and some of what I've written may simply be wrong.
+      </p>
+
+      <h2>Don't climb beyond your experience</h2>
+      <p>
+        Mountaineering is dangerous. People are seriously injured and killed doing it, including experienced
+        climbers. I'm not encouraging anyone to attempt something beyond their skills, fitness, or training because
+        they read about it here. If you're new:
+      </p>
+      <ul>
+        <li>Take a proper course in mountaineering, self-arrest, and crevasse rescue before you need them.</li>
+        <li>Consider going with a certified guide service for your first trips on glaciers or serious terrain.</li>
+        <li>Check current conditions, avalanche forecasts, and weather from official sources before every trip.</li>
+        <li>Pick a turnaround time and actually stick to it. Bailing is always an option.</li>
+      </ul>
+
+      <h2>You're responsible for your own decisions</h2>
+      <p>
+        By using this site, you accept that any decision you make in the mountains is your own. I'm not responsible for
+        any injury, loss, or damage that results from using information found here.
+      </p>
+
+      <p>
+        Questions or corrections? I'd genuinely like to hear them. <a href={withBase('/contact')}>Get in touch</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

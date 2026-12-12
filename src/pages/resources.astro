@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SkylineDivider from '../components/SkylineDivider.astro';
+
+// Add, remove or reorder links here. Each section renders as its own block.
+const sections = [
+  {
+    title: 'Reading',
+    links: [
+      { name: 'Alan Arnette', url: 'https://www.alanarnette.com', note: 'Expedition coverage, gear notes and honest trip reports from someone who has climbed it all.' },
+      { name: 'Mountaineering: The Freedom of the Hills', url: 'https://www.mountaineers.org/books', note: 'The standard textbook. Everything from knots to glacier travel to crevasse rescue.' },
+    ],
+  },
+  {
+    title: 'Forecasts & conditions',
+    links: [
+      { name: 'Mount Washington Avalanche Center', url: 'https://www.mountwashingtonavalanchecenter.org', note: 'Daily avalanche forecast for Tuckerman and Huntington ravines. Check it the morning of.' },
+      { name: 'Mount Washington Observatory', url: 'https://www.mountwashington.org', note: 'Higher Summits Forecast for the Presidentials: wind, temperature and visibility up top.' },
+      { name: 'Northwest Avalanche Center', url: 'https://nwac.us', note: 'Avalanche forecasts for the Cascades, including Hood, Baker and Rainier.' },
+      { name: 'Mountain Forecast', url: 'https://www.mountain-forecast.com', note: 'Summit-level weather by elevation for peaks all over the world.' },
+    ],
+  },
+  {
+    title: 'Routes & maps',
+    links: [
+      { name: 'Peakbagger', url: 'https://www.peakbagger.com', note: 'Peak data, elevations and trip logs from other climbers.' },
+      { name: 'SummitPost', url: 'https://www.summitpost.org', note: 'Route descriptions and beta for most popular peaks.' },
+      { name: 'CalTopo', url: 'https://caltopo.com', note: 'Topo maps, slope angle shading and route planning.' },
+    ],
+  },
+  {
+    title: 'Guides & training',
+    links: [
+      { name: 'AMGA: Find a Guide', url: 'https://amga.com/find-a-guide', note: 'Directory of certified mountain guides in the US. A good place to start for your first glacier climb.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Resources" description="Links I actually use for planning climbs: forecasts, route info, reading and guides.">
+  <Hero image="/images/climbs/baker-tent-dusk.jpg" title="Resources" size="md" />
+  <SkylineDivider />
+
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 py-20 reveal space-y-12">
+    {sections.map((section) => (
+      <div>
+        <h2 class="font-display text-2xl font-bold text-summit-forest dark:text-summit-mist">{section.title}</h2>
+        <ul class="mt-4 space-y-4">
+          {section.links.map((link) => (
+            <li class="rounded-xl bg-white dark:bg-summit-fern shadow-sm ring-1 ring-summit-fern/10 dark:ring-white/10 px-5 py-4">
+              <a href={link.url} target="_blank" rel="noopener" class="font-semibold text-summit-ember-dark dark:text-summit-ember hover:underline">{link.name} ↗</a>
+              <p class="mt-1 text-sm text-summit-fern/90 dark:text-summit-mist/80">{link.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

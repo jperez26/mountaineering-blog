@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
 import SkylineDivider from '../components/SkylineDivider.astro';
 import ClimbMap from '../components/ClimbMap.astro';
 import { getCollection } from 'astro:content';
@@ -12,17 +11,66 @@ const points = climbs.map((c) => ({
   lng: c.data.coordinates![1],
   title: c.data.mountain,
   href: c.data.status === 'completed' ? `/summits/${c.id}` : `/planned/${c.id}`,
-  status: c.data.status,
+  status: c.data.status === 'completed' && c.data.outcome === 'turned-back' ? 'turned-back' : c.data.status,
 }));
+
+const withBase = (src: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + src;
+// Summit positions as % of the panorama, measured from the photo.
+const peaks = [
+  { name: 'Marble Peak', ft: 20525, x: 23.5, y: 17, always: false, side: 'left' },
+  { name: 'K2', ft: 28251, x: 48.6, y: 38, always: true },
+  { name: 'Broad Peak', ft: 26414, x: 77.6, y: 21.5, always: false },
+];
 ---
 
 <BaseLayout title="Map" description="Every summit and planned trip, plotted on one map.">
-  <Hero image="/images/climbs/baker.jpg" eyebrow="Where To Next" title="The Map" subtitle="Green pins are summited. Terracotta pins are next up." size="md" />
+  <!-- Full panorama (no cropping) from md up, so the peak labels line up
+       with the summits. On phones the photo crops to K2 and the side labels hide. -->
+  <section class="relative w-full overflow-hidden bg-summit-forest h-[42vh] min-h-[300px] md:h-auto md:min-h-0 md:aspect-[2560/876]">
+    <img
+      src={withBase('/images/climbs/karakoram-k2-broad-peak.jpg')}
+      alt="Marble Peak, K2 and Broad Peak from the Baltoro Glacier"
+      class="absolute inset-0 h-full w-full object-cover"
+      style="object-position: 48.6% 30%"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-summit-forest/95 via-transparent via-40% to-transparent"></div>
+
+    {peaks.map((p) => p.side === 'left' ? (
+      <div
+        class="absolute -translate-x-full -translate-y-1/2 hidden md:flex items-center text-white pointer-events-none"
+        style={`left: ${p.x}%; top: ${p.y}%`}
+      >
+        <span class="flex flex-col items-end">
+          <span class="font-display text-sm md:text-base lg:text-lg font-bold leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] whitespace-nowrap">{p.name}</span>
+          <span class="text-[11px] md:text-xs font-semibold text-white/85 [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">{p.ft.toLocaleString()} ft</span>
+        </span>
+        <span class="ml-1.5 w-4 md:w-6 h-px bg-white/80"></span>
+      </div>
+    ) : (
+      <div
+        class:list={['absolute -translate-x-1/2 -translate-y-full flex-col items-center text-white pointer-events-none', p.always ? 'flex' : 'hidden md:flex']}
+        style={`left: ${p.x}%; top: ${p.y}%`}
+      >
+        <span class="font-display text-sm md:text-base lg:text-lg font-bold leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.8)] whitespace-nowrap">{p.name}</span>
+        <span class="text-[11px] md:text-xs font-semibold text-white/85 [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] whitespace-nowrap">{p.ft.toLocaleString()} ft</span>
+        <span class="mt-1 h-4 md:h-6 w-px bg-white/80"></span>
+      </div>
+    ))}
+
+    <div class="absolute bottom-5 left-4 sm:left-6 md:bottom-8 md:left-10 lg:left-16 flex flex-col items-start text-left">
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">The Map</h1>
+      <p class="mt-2 text-lg md:text-xl text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">Where To Next</p>
+    </div>
+
+    <a href="https://commons.wikimedia.org/wiki/File:Marble_Peak,_K2,_and_Broad_Peak.jpg" target="_blank" rel="noopener" class="absolute bottom-2 right-3 text-[10px] text-white/60 hover:text-white">Photo: simonsimages, CC BY 2.0</a>
+  </section>
   <SkylineDivider />
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-20 reveal">
     <div class="mb-4 flex gap-6 text-sm font-semibold text-summit-fern/80 dark:text-summit-mist/80">
       <span class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-[#4d8f5e] border border-white shadow"></span> Summited</span>
+      <span class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-summit-silver border border-white shadow"></span> Bailed</span>
       <span class="flex items-center gap-2"><span class="h-3 w-3 rounded-full bg-summit-ember border border-white shadow"></span> Planned</span>
     </div>
     <div class="rounded-2xl overflow-hidden shadow-lg ring-1 ring-summit-fern/10 dark:ring-white/10">

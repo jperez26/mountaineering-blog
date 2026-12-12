@@ -10,9 +10,21 @@ date: 2026-07-06
 difficulty: "Moderate"
 route: "Easton Glacier Route"
 coordinates: [48.7767, -121.8144]
-heroImage: "/images/climbs/baker.jpg"
+heroImage: "/images/climbs/baker-sunrise-peaks.jpg"
 gallery:
-  - "/images/climbs/baker.jpg"
+  - "/images/climbs/baker-sunrise-peaks.jpg"
+  - "/images/climbs/baker-rope-team-silhouettes.jpg"
+  - "/images/climbs/baker-glacier-mist.jpg"
+  - "/images/climbs/baker-crevasse-edge.jpg"
+  - "/images/climbs/baker-summit.jpg"
+  - "/images/climbs/baker-summit-sun.jpg"
+  - "/images/climbs/baker-glissade.jpg"
+  - "/images/climbs/baker-approach-trail.jpg"
+  - "/images/climbs/baker-pack-approach.jpg"
+  - "/images/climbs/baker-high-camp.jpg"
+  - "/images/climbs/baker-camp-sunset.jpg"
+  - "/images/climbs/baker-tent-dusk.jpg"
+  - "/images/climbs/baker-bivy.jpg"
 profile:
   - label: "Schriebers Meadow TH"
     elevationFt: 3600

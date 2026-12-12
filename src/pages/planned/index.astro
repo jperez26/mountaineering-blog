@@ -11,7 +11,7 @@ const climbs = (await getCollection('climbs', ({ data }) => !data.draft && data.
 ---
 
 <BaseLayout title="Planned Trips" description="What's next on the list.">
-  <Hero image="/images/climbs/orizaba.jpg" eyebrow="What's Next" title="Planned Trips" subtitle="The peaks I'm training and planning for next." size="md" />
+  <Hero images={[{ src: "/images/climbs/orizaba-lenticular.jpg", position: "50% 40%" }]} title="Planned Trips" size="md" credit={{ text: "Photo: Rodrigo Díaz Arroyo, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Pico_de_Orizaba_desde_cerro_Tepozt%C3%A9catl.jpg" }} />
   <SkylineDivider />
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 py-20 reveal">

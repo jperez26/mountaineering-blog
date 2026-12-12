@@ -4,7 +4,7 @@ export interface MapPoint {
   lng: number;
   title: string;
   href: string;
-  status: 'completed' | 'planned';
+  status: 'completed' | 'planned' | 'turned-back';
 }
 interface Props {
   points: MapPoint[];
@@ -36,7 +36,7 @@ const mapId = `map-${Math.random().toString(36).slice(2, 9)}`;
       }).addTo(map);
 
       const markers = points.map((p) => {
-        const color = p.status === 'completed' ? '#4d8f5e' : '#c8702f';
+        const color = p.status === 'completed' ? '#4d8f5e' : p.status === 'turned-back' ? '#b7bcc0' : '#c8702f';
         const icon = L.divIcon({
           className: '',
           html: `<span style="background:${color};width:14px;height:14px;display:block;border-radius:50%;border:2px solid white;box-shadow:0 0 4px rgba(0,0,0,0.5)"></span>`,

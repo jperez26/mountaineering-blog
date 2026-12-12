@@ -9,7 +9,7 @@ const { siteTitle } = Astro.props;
 const links = [
   { href: '/', label: 'Home', icon: 'home' as const },
   { href: '/blog', label: 'Blog', icon: 'blog' as const },
-  { href: '/summits', label: 'Summits', icon: 'axe' as const },
+  { href: '/summits', label: 'Attempts', icon: 'axe' as const },
   { href: '/planned', label: 'Planned Trips', icon: 'screw' as const },
   { href: '/timeline', label: 'Timeline', icon: 'timeline' as const },
   { href: '/map', label: 'Map', icon: 'map' as const },
@@ -17,7 +17,7 @@ const links = [
 
 const gearLinks = [
   { href: '/gear', label: 'Gear Reviews' },
-  { href: '/gear/guide', label: 'Buying Guide' },
+  { href: '/gear/guide', label: 'Gear Lists' },
 ];
 
 const path = new URL(Astro.request.url).pathname;
@@ -25,13 +25,13 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
 ---
 
 <header class="sticky top-0 z-50 bg-summit-forest/90 backdrop-blur-md text-summit-snow shadow-lg border-b border-white/5">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="flex h-16 items-center justify-between gap-10">
-      <a href={withBase('/')} class="-ml-4 sm:-ml-6 font-display text-xl font-bold tracking-wide shrink-0">
+  <div class="px-4 sm:px-6 lg:px-10 xl:px-6 2xl:px-12">
+    <div class="flex h-16 xl:h-20 items-center justify-between gap-4 sm:gap-8 xl:gap-0">
+      <a href={withBase('/')} class="font-display text-xl sm:text-3xl xl:text-[1.7rem] 2xl:text-4xl font-bold tracking-wide shrink-0 whitespace-nowrap">
         {siteTitle}
       </a>
 
-      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+      <nav class="hidden xl:flex flex-1 justify-between items-center gap-3.5 ml-10 2xl:ml-24 max-w-6xl text-sm 2xl:text-base font-semibold">
         {links.map((link) => (
           <a
             href={withBase(link.href)}
@@ -97,7 +97,7 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
         </a>
       </nav>
 
-      <div class="flex items-center gap-1 lg:hidden">
+      <div class="flex items-center gap-1 xl:hidden">
         <a href={withBase('/search')} aria-label="Search" class="inline-flex items-center justify-center rounded-full p-2 text-summit-snow transition-colors hover:text-summit-moss">
           <NavIcon name="search" class="h-[18px] w-[18px]" />
         </a>
@@ -109,12 +109,12 @@ const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') +
       </div>
     </div>
 
-    <nav id="mobile-menu" class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-300 ease-in-out flex flex-col gap-1 text-sm font-semibold">
+    <nav id="mobile-menu" class="xl:hidden max-h-0 overflow-hidden transition-[max-height] duration-300 ease-in-out flex flex-col gap-1 text-sm font-semibold">
       <div class="flex flex-col gap-1 pb-4 pt-1">
         {[
           ...links,
           { href: '/gear', label: 'Gear Reviews', icon: 'carabiner' as const },
-          { href: '/gear/guide', label: 'Buying Guide', icon: 'carabiner' as const },
+          { href: '/gear/guide', label: 'Gear Lists', icon: 'carabiner' as const },
           { href: '/gallery', label: 'Gallery', icon: 'camera' as const },
           { href: '/search', label: 'Search', icon: 'search' as const },
           { href: '/contact', label: 'Contact', icon: 'knot' as const },

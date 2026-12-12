@@ -24,22 +24,22 @@ const facts = [
   { label: 'Elevation', value: `${data.elevationFt.toLocaleString()} ft${data.elevationM ? ` (${data.elevationM.toLocaleString()} m)` : ''}` },
   ...(data.elevationGainFt ? [{ label: 'Elevation Gain', value: `${data.elevationGainFt.toLocaleString()} ft` }] : []),
   { label: 'Region', value: data.region },
-  { label: 'Target Date', value: data.date ? data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) : 'Long-term goal' },
+  { label: 'Target Date', value: data.date ? data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' }) : 'Long-term goal' },
   ...(data.difficulty ? [{ label: 'Difficulty', value: data.difficulty }] : []),
   ...(data.route ? [{ label: 'Planned Route', value: data.route }] : []),
 ];
 ---
 
-<BaseLayout title={data.title} description={data.summary}>
-  <Hero image={data.heroImage || '/images/placeholders/forest.svg'} eyebrow="Planned" title={data.mountain} subtitle={data.title} />
+<BaseLayout writeup title={data.title} description={data.summary}>
+  <Hero image={data.heroImage || '/images/placeholders/forest.svg'} eyebrow="Planned" title={data.mountain} subtitle={data.route} />
   <SkylineDivider />
 
   <section class="mx-auto max-w-4xl px-4 sm:px-6 py-20 reveal">
     <div class="grid gap-4 sm:grid-cols-3 mb-10">
       {facts.map((f) => (
-        <div class="rounded-xl bg-white dark:bg-summit-fern shadow-sm ring-1 ring-summit-fern/10 dark:ring-white/10 px-4 py-3">
-          <p class="text-xs uppercase tracking-wide text-summit-fern/60 dark:text-summit-mist/80">{f.label}</p>
-          <p class="font-semibold text-summit-forest dark:text-summit-mist">{f.value}</p>
+        <div class="rounded-xl bg-neutral-900/80 shadow-sm ring-1 ring-neutral-600/60 px-4 py-3">
+          <p class="text-xs uppercase tracking-wide text-neutral-400">{f.label}</p>
+          <p class="font-semibold text-white">{f.value}</p>
         </div>
       ))}
     </div>
@@ -50,9 +50,9 @@ const facts = [
       </div>
     )}
 
-    <p class="text-lg text-summit-fern/90 dark:text-summit-mist/80 italic border-l-4 border-summit-moss pl-4">{data.summary}</p>
+    <p class="text-lg text-neutral-200 italic border-l-4 border-neutral-500 pl-4">{data.summary}</p>
 
-    <div class="prose prose-slate dark:prose-invert mt-8 max-w-none prose-headings:font-display prose-a:text-summit-ember-dark dark:text-summit-ember">
+    <div class="prose prose-invert mt-8 max-w-none prose-headings:font-display prose-headings:text-white prose-p:text-neutral-100 prose-li:text-neutral-100 prose-strong:text-white prose-em:text-neutral-300 prose-a:text-white prose-a:underline prose-a:decoration-neutral-500 hover:prose-a:decoration-white">
       <Content />
     </div>
 
@@ -64,7 +64,7 @@ const facts = [
 
     {data.coordinates && (
       <div class="mt-10">
-        <h2 class="font-display text-2xl font-bold text-summit-forest dark:text-summit-mist mb-4">Location</h2>
+        <h2 class="font-display text-2xl font-bold text-white mb-4">Location</h2>
         <ClimbMap
           height="320px"
           points={[{ lat: data.coordinates[0], lng: data.coordinates[1], title: data.mountain, href: `/planned/${id}`, status: data.status }]}
@@ -72,6 +72,6 @@ const facts = [
       </div>
     )}
 
-    <a href={withBase('/planned')} class="mt-10 inline-block text-sm font-semibold text-summit-ember-dark dark:text-summit-ember hover:underline">← Back to Planned Trips</a>
+    <a href={withBase('/planned')} class="mt-10 inline-block text-sm font-semibold text-neutral-300 hover:underline">← Back to Planned Trips</a>
   </section>
 </BaseLayout>

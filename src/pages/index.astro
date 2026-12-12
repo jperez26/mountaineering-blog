@@ -15,8 +15,13 @@ const planned = allClimbs
   .filter((c) => c.data.status === 'planned')
   .sort((a, b) => (a.data.date?.valueOf() ?? Infinity) - (b.data.date?.valueOf() ?? Infinity));
 
-const highestFt = completed.reduce((max, c) => Math.max(max, c.data.elevationFt), 0);
-const totalGainFt = completed.reduce((sum, c) => sum + (c.data.elevationGainFt ?? 0), 0);
+const summited = completed.filter((c) => c.data.outcome !== 'turned-back');
+// Highest point actually reached: the summit for a summit, or the high point on a bail.
+const highestFt = completed.reduce(
+  (max, c) => Math.max(max, c.data.outcome === 'turned-back' ? (c.data.highPointFt ?? 0) : c.data.elevationFt),
+  0
+);
+const totalGainFt = summited.reduce((sum, c) => sum + (c.data.elevationGainFt ?? 0), 0);
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -24,47 +29,50 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 
 const withBase = (href: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + href;
 
-// A rotating showcase of all 14 eight-thousanders on the homepage hero.
-const eightThousanderPhotos = [
-  '/images/eight-thousanders/everest.jpg',
-  '/images/eight-thousanders/k2.jpg',
-  '/images/climbs/kangchenjunga.jpg',
-  '/images/eight-thousanders/lhotse.jpg',
-  '/images/eight-thousanders/makalu.jpg',
-  '/images/eight-thousanders/cho-oyu.jpg',
-  '/images/eight-thousanders/dhaulagiri.jpg',
-  '/images/eight-thousanders/manaslu.jpg',
-  '/images/eight-thousanders/nanga-parbat.jpg',
-  '/images/eight-thousanders/annapurna.jpg',
-  '/images/eight-thousanders/gasherbrum-1.jpg',
-  '/images/eight-thousanders/broad-peak.jpg',
-  '/images/eight-thousanders/gasherbrum-2.jpg',
-  '/images/eight-thousanders/shishapangma.jpg',
+// Rotating hero: my own photos from Washington, Hood, Baker, Izta and Orizaba.
+const heroPhotos = [
+  { src: '/images/climbs/orizaba-golden-light.jpg', position: '50% 78%' },
+  '/images/climbs/baker-rope-team-silhouettes.jpg',
+  '/images/climbs/izta-dawn-grass.jpg',
+  { src: '/images/climbs/baker-high-camp.jpg', position: '50% 60%' },
+  '/images/climbs/baker-sunrise-peaks.jpg',
+  '/images/climbs/hood-summit-plateau.jpg',
+  { src: '/images/climbs/washington-tuckerman-trailhead.jpg', position: '50% 55%' },
+  { src: '/images/climbs/baker-camp-sunset.jpg', position: '50% 62%' },
+  '/images/climbs/orizaba-through-the-pines.jpg',
+  '/images/climbs/baker-glacier-mist.jpg',
+  { src: '/images/climbs/baker-tent-dusk.jpg', position: '50% 60%' },
+  '/images/climbs/izta-lupine.jpg',
+  '/images/climbs/baker-summit-sun.jpg',
+  '/images/climbs/baker-pack-approach.jpg',
+  { src: '/images/climbs/baker-glissade.jpg', position: '50% 88%' },
 ];
 ---
 
 <BaseLayout title="Home">
   <Hero
-    images={eightThousanderPhotos}
-    eyebrow="Avg Joe Mountaineering"
-    title="Every Summit Builds Toward Kangchenjunga"
-    subtitle="A running log of the peaks I've climbed, the ones I'm planning, and the long road toward the big one."
-  >
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
+    layout="split"
+    images={heroPhotos}
+    title="First Time?"
+    subtitle="In January 2026 I set out to climb Mt. Washington for the first time with no idea if I was bringing the right stuff. I made this so anyone interested knows exactly what they're getting themselves into."
+  />
+  <SkylineDivider />
+
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 mt-10 relative z-10">
+    <div class="mb-10 flex flex-wrap justify-center gap-3">
       <a href={withBase('/summits')} class="rounded-full bg-summit-ember px-6 py-3 font-semibold text-summit-forest hover:bg-orange-400 transition-colors">
-        See Past Summits
+        See Past Attempts
       </a>
       <a href={withBase('/planned')} class="rounded-full border border-summit-snow/40 px-6 py-3 font-semibold text-summit-snow hover:bg-white/10 transition-colors">
         See What's Next
       </a>
     </div>
-  </Hero>
-  <SkylineDivider />
+  </section>
 
-  <section class="mx-auto max-w-6xl px-4 sm:px-6 mt-10 relative z-10">
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
     <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <StatCard value={String(completed.length)} label="Peaks Summited" />
-      <StatCard value={highestFt ? `${highestFt.toLocaleString()} ft` : '—'} label="Highest Summit" />
+      <StatCard value={String(summited.length)} label="Peaks Summited" />
+      <StatCard value={highestFt ? `${highestFt.toLocaleString()} ft` : '—'} label="Highest Point" />
       <StatCard value={String(planned.length)} label="Trips Planned" />
       <StatCard value={totalGainFt ? `${totalGainFt.toLocaleString()} ft` : '—'} label="Total Elevation Gain" />
     </div>
@@ -72,7 +80,7 @@ const eightThousanderPhotos = [
 
   <section class="mx-auto max-w-6xl px-4 sm:px-6 mt-20 reveal">
     <div class="flex items-baseline justify-between">
-      <h2 class="text-2xl sm:text-3xl font-bold text-summit-forest dark:text-summit-mist">Recent Summits</h2>
+      <h2 class="text-2xl sm:text-3xl font-bold text-summit-forest dark:text-summit-mist">Recent Climbs</h2>
       <a href={withBase('/summits')} class="text-sm font-semibold text-summit-ember-dark dark:text-summit-ember hover:underline">View all →</a>
     </div>
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -112,7 +120,7 @@ const eightThousanderPhotos = [
           </div>
           <div class="p-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-summit-ember-dark dark:text-summit-ember">
-              {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+              {post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}
             </p>
             <h3 class="mt-1 font-display text-lg font-bold text-summit-forest dark:text-summit-mist">{post.data.title}</h3>
             <p class="mt-2 text-sm text-summit-fern/80 dark:text-summit-mist/80 line-clamp-2">{post.data.excerpt}</p>

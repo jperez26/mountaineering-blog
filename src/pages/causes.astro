@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SkylineDivider from '../components/SkylineDivider.astro';
+
+// Add more organizations here. Each one renders as its own card.
+const causes = [
+  {
+    name: 'Shoes 4 the Shoeless',
+    location: 'Dayton, Ohio',
+    url: 'https://shoes4theshoeless.org',
+    about: [
+      "Shoes 4 the Shoeless gives new, properly fitting gym shoes and socks to kids in need around the Miami Valley. It started after founder Kris Horlacher noticed how worn out the shoes were on the kids she was mentoring.",
+      "Volunteers bring the shoes straight to schools, churches and community centers and fit each kid in person, so every student walks away with a pair that's actually their size. They've handed out well over 100,000 pairs so far.",
+    ],
+    help: 'They take donations year round and are always looking for volunteers to help at fittings.',
+  },
+];
+---
+
+<BaseLayout title="Charitable Causes" description="Organizations I support and think are worth your time.">
+  <Hero image="/images/climbs/baker-sunrise-peaks.jpg" title="Charitable Causes" size="md" />
+  <SkylineDivider />
+
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 py-20 reveal space-y-8">
+    <p class="text-lg text-summit-fern/90 dark:text-summit-mist/90">Good gear makes a huge difference in the mountains. Most kids just need a decent pair of shoes to get through the school day. These are the people I'd point you to if you want to help.</p>
+
+    {causes.map((c) => (
+      <article class="rounded-2xl bg-white dark:bg-summit-fern shadow-md ring-1 ring-summit-fern/10 dark:ring-white/10 p-6 sm:p-8">
+        <h2 class="font-display text-2xl font-bold text-summit-forest dark:text-summit-mist">{c.name}</h2>
+        <p class="mt-1 text-sm uppercase tracking-wide text-summit-fern/70 dark:text-summit-mist/70">{c.location}</p>
+        {c.about.map((para) => <p class="mt-4 text-summit-fern/90 dark:text-summit-mist/85">{para}</p>)}
+        <p class="mt-4 text-summit-fern/90 dark:text-summit-mist/85">{c.help}</p>
+        <a href={c.url} target="_blank" rel="noopener" class="mt-6 inline-block rounded-full bg-summit-ember px-6 py-2.5 font-semibold text-summit-forest hover:bg-summit-ember-dark transition-colors">Visit {c.name} ↗</a>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

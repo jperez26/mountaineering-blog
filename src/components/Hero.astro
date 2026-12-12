@@ -1,53 +1,71 @@
 ---
 interface Props {
   image?: string;
-  images?: string[];
+  // Either a path, or { src, position } where position is a CSS
+  // object-position like "50% 80%" for photos whose subject sits low/high.
+  images?: (string | { src: string; position?: string })[];
   title: string;
   subtitle?: string;
   size?: 'lg' | 'md';
   eyebrow?: string;
+  // 'split' puts the title/subtitle near the top and the slot (buttons) at the
+  // bottom, so the middle of the photo stays clear.
+  layout?: 'center' | 'split';
+  // Photo credit for images that need attribution (e.g. Creative Commons).
+  credit?: { text: string; href: string };
 }
-const { image, images, title, subtitle, size = 'lg', eyebrow } = Astro.props;
+const { image, images, title, subtitle, size = 'lg', eyebrow, layout = 'center', credit } = Astro.props;
 const withBase = (src: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + src;
 const heightClass = size === 'lg' ? 'h-[75vh] min-h-[480px]' : 'h-[42vh] min-h-[300px]';
 
-const gallery = images && images.length > 0 ? images : image ? [image] : [];
+const gallery = (images && images.length > 0 ? images : image ? [image] : []).map((g) =>
+  typeof g === 'string' ? { src: g, position: '50% 32%' } : { src: g.src, position: g.position ?? '50% 32%' }
+);
+const split = layout === 'split';
 ---
 
 <section class={`site-hero relative ${heightClass} w-full overflow-hidden bg-summit-forest`}>
   <div class="hero-photo-stack absolute inset-0 h-full w-full">
-    {gallery.map((src, i) => (
+    {gallery.map(({ src, position }, i) => (
       i === 0 ? (
         <img
           src={withBase(src)}
           alt=""
-          class="hero-bg absolute inset-0 h-full w-full object-cover object-[50%_32%] opacity-100 transition-opacity duration-[1500ms]"
+          class="hero-bg absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-[1500ms]"
+          style={`object-position: ${position}`}
           loading="eager"
         />
       ) : (
         <img
           data-src={withBase(src)}
           alt=""
-          class="hero-bg absolute inset-0 h-full w-full object-cover object-[50%_32%] opacity-0 transition-opacity duration-[1500ms]"
+          class="hero-bg absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-[1500ms]"
+          style={`object-position: ${position}`}
         />
       )
     ))}
   </div>
-  <!-- Flat tint everywhere, so text stays legible no matter how bright the
-       photo is, plus a directional gradient for extra depth at the edges. -->
-  <div class="absolute inset-0 bg-summit-forest/35"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-summit-forest/95 via-summit-forest/45 to-summit-forest/25"></div>
+  <!-- Light neutral tint + a soft dark spot behind the text keeps it legible
+       without washing the photos green; the bottom fades into the page. -->
+  <div class="absolute inset-0 bg-black/15"></div>
+  <div class:list={['absolute inset-0', split ? 'bg-[radial-gradient(ellipse_at_0%_0%,rgba(0,0,0,0.5),transparent_55%)]' : 'bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.38),transparent_65%)]']}></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-summit-forest/90 via-transparent via-35% to-black/20"></div>
 
-  <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-summit-snow">
+  <div class:list={['relative z-10 flex h-full flex-col px-6 text-summit-snow', split ? 'items-center text-center md:items-start md:text-left md:px-12 lg:px-16 justify-start pt-8 md:pt-10' : 'items-center text-center justify-center']}>
+    <div class:list={['flex flex-col', split ? 'items-center md:items-start' : 'items-center']}>
     {eyebrow && (
       <p class="mb-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-summit-moss">{eyebrow}</p>
     )}
-    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold drop-shadow-lg max-w-3xl [text-shadow:0_2px_20px_rgba(0,0,0,0.5)]">
+    <h1 class:list={['font-display font-bold drop-shadow-lg max-w-3xl [text-shadow:0_2px_20px_rgba(0,0,0,0.5)]', split ? 'text-4xl sm:text-5xl' : 'text-4xl sm:text-5xl md:text-6xl']}>
       {title}
     </h1>
-    {subtitle && <p class="mt-4 max-w-xl text-lg text-summit-mist/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.4)]">{subtitle}</p>}
+    {subtitle && <p class:list={['mt-3 text-summit-mist/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]', split ? 'max-w-md text-base' : 'max-w-xl text-lg']}>{subtitle}</p>}
+    </div>
     <slot />
   </div>
+  {credit && (
+    <a href={credit.href} target="_blank" rel="noopener" class="absolute bottom-2 right-3 z-10 text-[10px] text-white/60 hover:text-white">{credit.text}</a>
+  )}
 </section>
 
 <script>

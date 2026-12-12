@@ -1,19 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
 import SkylineDivider from '../components/SkylineDivider.astro';
 
 const FORMSPREE_ID = 'xkodekkv';
 const formAction = `https://formspree.io/f/${FORMSPREE_ID}`;
 const isConfigured = FORMSPREE_ID !== 'YOUR_FORM_ID';
 const contactEmail = 'jono2perez@gmail.com';
+const withBase = (src: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + src;
+
+// Photo frame around the form. On desktop the grid fills: 6 across the top,
+// then left/right pairs down the sides, then 6 across the bottom.
+const photos: { src: string; alt: string; pos?: string }[] = [
+  { src: 'baker-summit-crew', alt: 'Rope team on the summit of Mt. Baker' },
+  { src: 'car-thumbs-up-sq', alt: 'Thumbs up from the driver in Mexico' },
+  { src: 'orange-descent', alt: 'Descending through fresh snow in orange light' },
+  { src: 'family-dinner-sq', alt: 'Dinner with friends and their baby' },
+  { src: 'washington-trailhead', alt: 'Friends at the Mt. Washington trailhead' },
+  { src: 'tent-selfie', alt: 'Bundled up in the tent at night' },
+  { src: 'snow-thumbs-up', alt: 'Thumbs up in a snowstorm' },
+  { src: 'baker-night-ridge', alt: 'Headlamps on a rocky ridge before dawn' },
+  { src: 'marquesitas', alt: 'Hanging out at a marquesitas stand', pos: '35% 50%' },
+  { src: 'tent-door', alt: 'Looking out the tent door into the fog' },
+  { src: 'red-shell-selfie', alt: 'Selfie in a red shell below a rock tower', pos: '15% 50%' },
+  { src: 'truck-ride', alt: 'Truck ride up into the clouds', pos: '100% 50%' },
+  { src: 'teotihuacan', alt: 'Selfie at Teotihuacan', pos: '0% 50%' },
+  { src: 'baker-summit-rope', alt: 'Coiling rope on the summit of Mt. Baker' },
+  { src: 'street-cook-sq', alt: 'Street food cook at work' },
+  { src: 'car-night-sq', alt: 'Late night selfie in the car' },
+  { src: 'baker-summit-ridge', alt: 'Rope team crossing the summit plateau on Mt. Baker' },
+  { src: 'bus-gamer-sq', alt: 'Kid gaming on the bus ride' },
+];
+const tilts = [-4, 3, -2, 4, -3, 2, 3, -3, -2, 4, 2, -4, 3, -2, 4, -3, 2, -2];
 ---
 
 <BaseLayout title="Contact" description="Get in touch.">
-  <Hero image="/images/climbs/iztaccihuatl.jpg" eyebrow="Say Hello" title="Get in Touch" subtitle="Questions about a route, gear, or just want to say hi?" size="md" />
+  <section class="bg-summit-forest pt-14 pb-6 text-center">
+    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white">Get in Touch</h1>
+  </section>
   <SkylineDivider />
 
-  <section class="mx-auto max-w-2xl px-4 sm:px-6 py-20 reveal">
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-20 reveal">
+    <div class="grid grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-5">
+    {photos.map((photo, i) => (
+      <figure class="polaroid" style={`--tilt: ${tilts[i % tilts.length]}deg`}>
+        <img src={withBase(`/images/contact/${photo.src}.jpg`)} alt={photo.alt} loading="lazy" class="aspect-square w-full object-cover" style={photo.pos ? `object-position: ${photo.pos}` : undefined} />
+      </figure>
+    ))}
+
+    <div class="col-span-3 order-first mb-4 lg:mb-0 lg:order-none lg:col-start-2 lg:col-span-4 lg:row-start-2 lg:row-span-3 lg:self-center lg:px-4 relative z-20">
     {!isConfigured && (
       <div class="mb-8 rounded-xl border border-summit-ember/40 bg-orange-50 px-5 py-4 text-sm text-summit-forest">
         <strong>Heads up:</strong> this form isn't wired up yet. Create a free account at
@@ -67,5 +101,28 @@ const contactEmail = 'jono2perez@gmail.com';
         Send Message
       </button>
     </form>
+    </div>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .polaroid {
+    background: #fff;
+    padding: 6px 6px 22px;
+    border-radius: 3px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    transform: rotate(var(--tilt));
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    z-index: 30;
+  }
+  @media (min-width: 1024px) {
+    .polaroid { padding: 8px 8px 28px; }
+  }
+</style>

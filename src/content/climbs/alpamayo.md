@@ -6,6 +6,7 @@ elevationM: 5947
 elevationGainFt: 9997
 region: "Cordillera Blanca, Ancash, Peru"
 status: "planned"
+date: 2027-06-15 # TODO: confirm — tentatively June 2027
 difficulty: "Extreme (technical ice, steep fluted face)"
 route: "Southwest Face (Ferrari Route)"
 coordinates: [-8.8722, -77.6967]
@@ -20,18 +21,12 @@ profile:
     elevationFt: 17388
   - label: "Summit"
     elevationFt: 19511
-summary: "Often called the most beautiful mountain in the world — a striking, steeply fluted pyramid, and one of the more technical, aspirational goals on this list."
+summary: "Often called the most beautiful mountain in the world — a striking, steeply fluted pyramid, and the most technical objective of the 2027 season."
+tentative: true
+cardTitle: "Peru"
 draft: false
 ---
 
 ## The plan
 
-Long-term goal, no fixed date yet. Alpamayo is a real technical step up — sustained steep snow/ice on the fluted southwest face, not just a glacier walk. This one waits until the ice-climbing and steep-snow skills are solid, probably after the Ecuador volcanoes.
-
-## Open questions
-
-- Ice climbing / steep snow skill-building plan before attempting this
-- Guide service in the Cordillera Blanca (Huaraz-based)
-- Season timing — dry season window in the Peruvian Andes
-
-*Note: the route profile above is a schematic illustration of typical elevations on the Ferrari Route, not a surveyed GPS track.*
+Tentatively June 2027, the Cordillera Blanca's dry season — the capstone after Washington, Hood, and Rainier. Alpamayo is a real technical step up: sustained steep snow/ice on the fluted southwest face, not just a glacier walk. Placeholder — add guide/logistics, acclimatization plan, and skills to build before then.
